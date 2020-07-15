@@ -50,13 +50,19 @@
     ``` 
   - Làm sao để có file để gán vào thuộc tính `image` của book ?? => Ta vẫn sử dụng form để đẩy data lên server chỉ có điều ta sử dụng 1 field đặc biệt trong form để chọn file
     ```ruby
+    # Sử dụng form_for sẽ tự nhận diện @book là một instance của model Book
     <%= form_for @book do |f| %>
       # Upload 1 image 
       <%= f.file_field :image %>
-      # Upload nhiều images => phải đổi lại cấu trúc "Gắn"
+      # Upload nhiều images => phải đổi lại cấu trúc "Gắn" xem ở bước dưới cùng
       <%= form.file_field :images, multiple: true %>
 
       <%= f.submit 'create book' %>
+    <% end %>
+
+    # sử dụng form_tag, cần add thuộc tính `multipart` để cho phép form đc upload file
+    <%= form_tag({action: :upload}, multipart: true) do %>
+      <%= file_field_tag 'image' %>
     <% end %>
     ```
 
@@ -67,7 +73,7 @@
     book.image.url # '/url/to/image.png'
     ```
 
-#### Cấu hình cho nhiều hình
+#### Cấu hình cho để lưu nhiều file/ảnh trong 1 object của model thay vì 1 file/ảnh như trên 
   - Migration
     ```ruby
     # dùng cho database hỗ trợ json format như postgresql, mysql ...
@@ -86,4 +92,12 @@
       mount_uploaders :images, ImageUploader
       serialize :images, JSON # chỉ add dòng này nếu dùng SQLite
     end
+    ```
+  - Form
+    ```ruby
+    <%= form_for @book do |f| %>
+      # Upload nhiều images
+      <%= form.file_field :images, multiple: true %>
+      <%= f.submit 'create book' %>
+    <% end %>
     ```
