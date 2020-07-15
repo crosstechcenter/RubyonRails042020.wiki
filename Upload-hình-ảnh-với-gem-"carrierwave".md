@@ -73,7 +73,7 @@
     book.image.url # '/url/to/image.png'
     ```
 
-#### Cấu hình cho để lưu nhiều file/ảnh trong 1 object của model thay vì 1 file/ảnh như trên 
+#### *Cấu hình cho để lưu nhiều file/ảnh trong 1 object của model thay vì 1 file/ảnh như trên 
   - Migration
     ```ruby
     # dùng cho database hỗ trợ json format như postgresql, mysql ...
