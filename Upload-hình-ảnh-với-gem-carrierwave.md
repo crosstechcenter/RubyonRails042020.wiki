@@ -101,3 +101,47 @@
       <%= f.submit 'create book' %>
     <% end %>
     ```
+
+#### === Cấu hình lại uploader để phù hợp nhu cầu ===
+  - Cấu hình lại uploader
+    ```ruby
+    class ImageUploader < CarrierWave::Uploader::Base
+      storage :file # nếu để file thì ảnh được upload sẽ được lưu tại máy, nằm trong thư mục `/public`
+    
+      # Giới hạn một số loại file được upload bằng đuôi file
+      def extension_whitelist
+        %w(jpg jpeg gif png)
+      end
+    
+      # Chỉ định thư mục chứa ảnh 
+      def store_dir
+        'public/my/upload/directory'
+      end
+    end
+    ```
+  - Nếu cần resize ảnh, giảm chất lượng ảnh ra có thể sử dụng thư viện bên ngoài kết hợp CarrierWave
+      - Cài đặt thư viên imagemagick trên máy
+        ```bash
+        # cho Macbook 
+        brew install imagemagick
+
+        # cho Ubuntu 
+        https://linuxconfig.org/how-to-install-imagemagick-7-on-ubuntu-18-04-linux
+        
+        ``` 
+      - Cấu hình uploader [(Xem chi tiết)](https://github.com/carrierwaveuploader/carrierwave#adding-versions)
+        ```ruby
+        class ImageUploader < CarrierWave::Uploader::Base
+          include CarrierWave::MiniMagick
+          # Tất cả ảnh uplên sẽ resize thành kích thước 800x800 pixcel 
+          process resize_to_fit: [800, 800]
+          # Ảnh phiên bản thumb có kích thước 200x200
+          version :thumb do
+            process resize_to_fill: [200,200]
+          end
+        end
+
+        book = Book.first
+        book.image.url # ảnh 800x800
+        book.image.thumb.url # ảnh 200x200
+        ```
