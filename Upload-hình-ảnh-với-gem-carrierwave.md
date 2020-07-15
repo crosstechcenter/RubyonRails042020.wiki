@@ -50,7 +50,7 @@
     ``` 
   - Làm sao để có file để gán vào thuộc tính `image` của book ?? => Ta vẫn sử dụng form để đẩy data lên server chỉ có điều ta sử dụng 1 field đặc biệt trong form để chọn file
     ```ruby
-    # Sử dụng form_for sẽ tự nhận diện @book là một instance của model Book
+    # Sử dụng form_for sẽ tự nhận diện object, ở đây @book là một instance của model Book, thường được tạo @book = Book.new ở controller action
     <%= form_for @book do |f| %>
       # Upload 1 image 
       <%= f.file_field :image %>
